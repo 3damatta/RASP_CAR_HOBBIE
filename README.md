@@ -14,7 +14,20 @@ Esse comando faz tudo automaticamente:
 1. Instala `git`, `python3`, `python3-opencv` e `python3-gpiozero` (sem precisar compilar OpenCV).
 2. Clona o repositório em `~/RASP_CAR_HOBBIE` e cria o ambiente virtual `.venv`.
 3. Baixa o modelo `YOLOv4-tiny` (80 classes COCO).
-4. Configura e inicia o serviço `raspcar.service` no boot e mostra o IP para abrir no celular (`http://<IP_DO_RASP>:5000`).
+4. Configura e inicia o serviço `raspcar.service` + **Modo Wi-Fi Híbrido** (`raspcar-wifi.service`) no boot.
+
+### Como funciona o Modo Wi-Fi Híbrido
+- **Em casa (Wi-Fi conhecido):** ao ligar, o Raspberry Pi tenta conectar por até 20 segundos em qualquer Wi-Fi cadastrado. Se conectar, acesse `http://<IP_DO_RASP>:5000` (ou `http://raspberrypi.local:5000`) com internet ativa (Telegram funcionando).
+- **Fora de casa (sem Wi-Fi conhecido):** se não achar rede em 20 segundos, o Rasp cria automaticamente a rede Wi-Fi **`RASPCAR_WIFI`** (senha padrão **`raspcar123`**, editável no `.env`). Basta conectar seu celular nela e abrir **`http://10.42.0.1:5000`**.
+
+### Como informar ao Raspberry Pi qual Wi-Fi usar
+Você pode cadastrar uma ou várias redes Wi-Fi (ex: casa + hotspot do celular) de qualquer uma destas 3 formas:
+1. **Ao gravar o cartão SD (mais fácil):** no **Raspberry Pi Imager**, clique em *Editar Configurações* e preencha o nome (SSID) e a senha do seu Wi-Fi.
+2. **Pelo comando pronto do projeto (no terminal/SSH do Rasp):**
+   ```bash
+   bash ~/RASP_CAR_HOBBIE/scripts/add_wifi.sh "NOME_DO_WIFI" "SENHA_DO_WIFI"
+   ```
+3. **Pelo menu visual do Raspberry Pi:** rode `sudo nmtui` (ou `sudo raspi-config` → *System Options* → *Wireless LAN*).
 
 ---
 
