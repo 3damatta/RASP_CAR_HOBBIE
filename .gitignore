@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+captures/*.jpg
+models/*.weights
+models/*.cfg
+models/*.names
+.DS_Store
+Thumbs.db

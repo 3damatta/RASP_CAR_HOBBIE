@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RASPCAR — Painel Autônomo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="conn-dot"></span>
+      <h1>RASPCAR <span>3B+ Vision</span></h1>
+    </div>
+    <div class="badges">
+      <span class="badge" id="badge-hw">GPIO: ...</span>
+      <span class="badge" id="badge-ai">IA: ...</span>
+      <span class="badge" id="badge-fps">0 FPS</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Coluna Principal: Vídeo + Modos -->
+    <section class="card video-card">
+      <div class="video-wrap">
+        <img id="video-stream" src="{{ url_for('video_feed') }}" alt="Câmera do RASPCAR" />
+      </div>
+      <div class="status-bar">
+        <span id="status-text">Conectando ao robô...</span>
+        <button class="btn-secondary" id="btn-snapshot" type="button">📷 Tirar Foto</button>
+      </div>
+
+      <div class="section-title">Modos de Operação (1 clique)</div>
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="manual" type="button">🎮 Manual</button>
+        <button class="mode-btn" data-mode="follow_me" type="button">🚶 Follow-Me</button>
+        <button class="mode-btn" data-mode="search_target" type="button">🎯 Busca Ativa</button>
+        <button class="mode-btn" data-mode="sentinel" type="button">🛡️ Sentinela</button>
+      </div>
+
+      <!-- Configurações contextuais -->
+      <div class="options-row">
+        <div class="control-group">
+          <label for="target-select">Alvo da Busca Ativa:</label>
+          <select id="target-select">
+            {% for key, label in targets %}
+            <option value="{{ key }}">{{ label }} ({{ key }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="chk-safety" checked />
+          <span>Freio Ultrassônico (&le; 25 cm)</span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="chk-patrol" />
+          <span>Patrulha Rotativa (Sentinela)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Coluna Direita: Controle Manual + Telemetria -->
+    <section class="side-col">
+      <div class="card">
+        <div class="section-title">Controle Manual das Esteiras <small>(WASD / Setas)</small></div>
+        <div class="dpad">
+          <div></div>
+          <button class="pad-btn" data-action="forward" type="button">▲</button>
+          <div></div>
+          <button class="pad-btn" data-action="left" type="button">◀</button>
+          <button class="pad-btn stop-btn" data-action="stop" type="button">PARAR</button>
+          <button class="pad-btn" data-action="right" type="button">▶</button>
+          <div></div>
+          <button class="pad-btn" data-action="backward" type="button">▼</button>
+          <div></div>
+        </div>
+
+        <div class="slider-group">
+          <label for="speed-slider">Velocidade Manual: <strong id="speed-val">70%</strong></label>
+          <input type="range" id="speed-slider" min="30" max="100" value="70" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Telemetria &amp; Sensores</div>
+        <div class="telemetry-row">
+          <div>
+            <span class="label">Ultrassom Frontal</span>
+            <div class="big-value" id="dist-value">-- cm</div>
+          </div>
+          <div>
+            <span class="label">Esteiras (E / D)</span>
+            <div class="big-value" id="motors-value">0% / 0%</div>
+          </div>
+        </div>
+        <div class="dist-bar-bg">
+          <div class="dist-bar-fill" id="dist-bar"></div>
+        </div>
+
+        <!-- Controle extra visível apenas em modo simulado para testar o HC-SR04 no PC -->
+        <div class="slider-group hidden" id="sim-dist-box">
+          <label for="sim-dist-slider">Simular Obstáculo (PC): <strong id="sim-dist-val">120 cm</strong></label>
+          <input type="range" id="sim-dist-slider" min="8" max="200" value="120" />
+        </div>
+
+        <div class="section-title" style="margin-top: 14px;">Objetos Identificados</div>
+        <div class="chips" id="detections-list">
+          <span class="muted">Nenhum objeto detectado</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          Alertas &amp; Capturas
+          <span class="badge small" id="badge-tg">Telegram: OFF</span>
+        </div>
+        <div class="alerts-list" id="alerts-list">
+          <span class="muted">Sem alertas recentes</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
