@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RASPCAR — Configurar Wi-Fi Híbrido</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot online"></span>
+      <h1>RASPCAR <span>Configuração de Wi-Fi</span></h1>
+    </div>
+    <div class="badges">
+      <a class="badge nav-link" href="{{ url_for('index') }}">← Voltar ao Robô</a>
+    </div>
+  </header>
+
+  <main class="wifi-container">
+    <div id="feedback-box" class="feedback hidden"></div>
+
+    <!-- Status Atual -->
+    <section class="card">
+      <div class="section-title">Status da Conexão</div>
+      <div class="wifi-status-grid">
+        <div>
+          <span class="label">Modo Atual</span>
+          <div class="big-value" id="wifi-mode">Carregando...</div>
+        </div>
+        <div>
+          <span class="label">Rede Conectada</span>
+          <div class="big-value" id="wifi-active">--</div>
+        </div>
+        <div>
+          <span class="label">IP Atual</span>
+          <div class="big-value" id="wifi-ip">--</div>
+        </div>
+        <div>
+          <span class="label">Wi-Fi Preferencial (no boot)</span>
+          <div class="big-value" id="wifi-pref">Nenhum</div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top: 12px;">
+        <strong>Como funciona:</strong> ao ligar novamente, o Raspberry Pi tenta conectar na rede Wi-Fi salva abaixo.
+        Se não encontrar essa rede em até 20 segundos, ele cria automaticamente a rede própria (Hotspot) para você conectar pelo celular em <code>http://10.42.0.1:5000</code>.
+      </p>
+    </section>
+
+    <!-- Configurar Rede Wi-Fi Principal -->
+    <section class="card">
+      <div class="section-title">
+        1. Conectar em uma Rede Wi-Fi
+        <button class="btn-secondary" id="btn-scan" type="button" style="float: right;">🔍 Buscar Redes</button>
+      </div>
+
+      <div id="scan-results" class="scan-list hidden"></div>
+
+      <form id="wifi-form" class="form-stack">
+        <label>
+          <span>Nome da Rede Wi-Fi (SSID)</span>
+          <input type="text" id="wifi-ssid" placeholder="Ex: WiFi_Casa" required />
+        </label>
+        <label>
+          <span>Senha do Wi-Fi</span>
+          <input type="password" id="wifi-pass" placeholder="Deixe vazio se for rede aberta" />
+        </label>
+        <div class="form-actions">
+          <button class="mode-btn active" type="submit">💾 Salvar Rede Wi-Fi</button>
+          <button class="btn-danger" id="btn-reboot" type="button">🔄 Reiniciar Raspberry Pi</button>
+        </div>
+      </form>
+
+      <div class="section-title" style="margin-top: 18px;">Redes Salvas</div>
+      <div id="saved-list" class="chips">
+        <span class="muted">Nenhuma rede cadastrada pelo painel ainda</span>
+      </div>
+    </section>
+
+    <!-- Configurar Rede Própria (Hotspot Fallback) -->
+    <section class="card">
+      <div class="section-title">2. Rede Própria do Robô (Hotspot Automático)</div>
+      <p class="muted" style="margin-top: 0;">
+        Ativada automaticamente caso o Raspberry Pi não encontre seu Wi-Fi ao ligar.
+      </p>
+      <form id="hotspot-form" class="form-stack">
+        <label>
+          <span>Nome do Hotspot do Robô</span>
+          <input type="text" id="ap-ssid" value="RASPCAR_WIFI" required />
+        </label>
+        <label>
+          <span>Senha do Hotspot (mín. 8 caracteres)</span>
+          <input type="text" id="ap-pass" value="raspcar123" minlength="8" required />
+        </label>
+        <div class="form-actions">
+          <button class="btn-secondary" type="submit">📡 Salvar Hotspot</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='wifi.js') }}"></script>
+</body>
+</html>

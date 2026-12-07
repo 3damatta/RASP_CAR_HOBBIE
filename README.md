@@ -21,13 +21,13 @@ Esse comando faz tudo automaticamente:
 - **Fora de casa (sem Wi-Fi conhecido):** se não achar rede em 20 segundos, o Rasp cria automaticamente a rede Wi-Fi **`RASPCAR_WIFI`** (senha padrão **`raspcar123`**, editável no `.env`). Basta conectar seu celular nela e abrir **`http://10.42.0.1:5000`**.
 
 ### Como informar ao Raspberry Pi qual Wi-Fi usar
-Você pode cadastrar uma ou várias redes Wi-Fi (ex: casa + hotspot do celular) de qualquer uma destas 3 formas:
-1. **Ao gravar o cartão SD (mais fácil):** no **Raspberry Pi Imager**, clique em *Editar Configurações* e preencha o nome (SSID) e a senha do seu Wi-Fi.
-2. **Pelo comando pronto do projeto (no terminal/SSH do Rasp):**
+Você pode cadastrar uma ou várias redes Wi-Fi de forma super simples:
+1. **Direto pelo navegador (página `/wifi`):** clique no botão **📶 Configurar Wi-Fi** no topo do painel (ou acesse `http://10.42.0.1:5000/wifi` quando estiver conectado na rede `RASPCAR_WIFI`), clique em **Buscar Redes**, escolha o Wi-Fi, digite a senha, salve e clique em **Reiniciar Raspberry Pi**.
+2. **Ao gravar o cartão SD:** no **Raspberry Pi Imager**, clique em *Editar Configurações* e preencha o nome (SSID) e a senha do seu Wi-Fi.
+3. **Pelo terminal/SSH do Rasp:**
    ```bash
    bash ~/RASP_CAR_HOBBIE/scripts/add_wifi.sh "NOME_DO_WIFI" "SENHA_DO_WIFI"
    ```
-3. **Pelo menu visual do Raspberry Pi:** rode `sudo nmtui` (ou `sudo raspi-config` → *System Options* → *Wireless LAN*).
 
 ---
 

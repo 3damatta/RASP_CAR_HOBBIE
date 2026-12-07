@@ -14,6 +14,7 @@ load_dotenv()
 
 import config
 from core.autonomy import RobotController
+from core.wifi_manager import WifiManager
 from vision.detector import SUGGESTED_TARGETS
 
 logging.basicConfig(
@@ -23,6 +24,7 @@ logging.basicConfig(
 
 app = Flask(__name__)
 robot = RobotController()
+wifi_manager = WifiManager()
 
 
 def _video_generator() -> Iterator[bytes]:
@@ -111,6 +113,57 @@ def api_snapshot():
     if entry is None:
         return jsonify({"error": "Câmera indisponível"}), 503
     return jsonify({"ok": True, "alert": entry})
+
+
+# ----------------------------------------------------------------------
+# Configuração de Rede Wi-Fi Híbrida (/wifi)
+# ----------------------------------------------------------------------
+@app.route("/wifi")
+def wifi_page():
+    return render_template("wifi.html")
+
+
+@app.route("/api/wifi/status", methods=["GET"])
+def api_wifi_status():
+    return jsonify(wifi_manager.get_status())
+
+
+@app.route("/api/wifi/scan", methods=["GET"])
+def api_wifi_scan():
+    return jsonify({"networks": wifi_manager.scan_networks()})
+
+
+@app.route("/api/wifi/save", methods=["POST"])
+def api_wifi_save():
+    data = request.get_json(silent=True) or {}
+    result = wifi_manager.save_wifi(
+        ssid=str(data.get("ssid", "")),
+        password=str(data.get("password", "")),
+    )
+    status_code = 200 if result.get("ok") else 400
+    return jsonify(result), status_code
+
+
+@app.route("/api/wifi/hotspot", methods=["POST"])
+def api_wifi_hotspot():
+    data = request.get_json(silent=True) or {}
+    result = wifi_manager.save_hotspot(
+        ssid=str(data.get("ssid", "")),
+        password=str(data.get("password", "")),
+    )
+    status_code = 200 if result.get("ok") else 400
+    return jsonify(result), status_code
+
+
+@app.route("/api/wifi/delete", methods=["POST"])
+def api_wifi_delete():
+    data = request.get_json(silent=True) or {}
+    return jsonify(wifi_manager.delete_wifi(str(data.get("ssid", ""))))
+
+
+@app.route("/api/wifi/reboot", methods=["POST"])
+def api_wifi_reboot():
+    return jsonify(wifi_manager.reboot_device())
 
 
 def main() -> None:

@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .env
+wifi_config.json
 captures/*.jpg
 models/*.weights
 models/*.cfg

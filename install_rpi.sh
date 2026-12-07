@@ -58,6 +58,11 @@ fi
 echo "[5/6] Configurando serviços systemd (${SERVICE_NAME} e Wi-Fi Híbrido) para iniciar no boot..."
 chmod +x "${INSTALL_DIR}/scripts/wifi_hybrid.sh" "${INSTALL_DIR}/scripts/add_wifi.sh" 2>/dev/null || true
 
+# Permite que a página /wifi do painel configure redes (nmcli) e reinicie o Pi sem pedir senha
+SUDOERS_FILE="/etc/sudoers.d/raspcar-wifi"
+echo "${USER} ALL=(ALL) NOPASSWD: /usr/bin/nmcli, /sbin/reboot, /usr/sbin/reboot" | sudo tee "${SUDOERS_FILE}" > /dev/null
+sudo chmod 0440 "${SUDOERS_FILE}"
+
 WIFI_SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}-wifi.service"
 sudo tee "${WIFI_SERVICE_FILE}" > /dev/null <<EOF
 [Unit]
