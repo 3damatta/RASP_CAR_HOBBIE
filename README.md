@@ -43,6 +43,8 @@ Você pode cadastrar uma ou várias redes Wi-Fi de forma super simples:
 
 ## Esquema de Ligação (GPIO BCM do Raspberry Pi 3B+)
 
+![Esquema de Ligação Elétrica RASPCAR](docs/esquema_eletrico.jpg)
+
 ### 1. Ponte H L298N (Remova os jumpers de ENA e ENB!)
 | Pino L298N | GPIO (BCM) | Pino Físico (Header 40 pinos) | Função |
 | :--- | :---: | :---: | :--- |
